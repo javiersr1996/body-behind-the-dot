@@ -52,7 +52,7 @@ $("csv").onclick = () => {
 async function show(id, run = true) {
   const r = RECEPTIONS.find((q) => q.id === id) ?? RECEPTIONS.find((q) => q.id === FIRST);
   open = r; document.querySelectorAll("#rows [data-id]").forEach((b) => b.toggleAttribute("aria-current", b.dataset.id === r.id));
-  const row = document.querySelector("#rows [aria-current]"), box = $("rows"); if (row && box.scrollHeight > box.clientHeight) { const y = row.offsetTop - box.offsetTop; if (y < box.scrollTop || y > box.scrollTop + box.clientHeight - 70) box.scrollTop = y - box.clientHeight / 3; }
+  const row = document.querySelector("#rows [aria-current]"), box = $("rows"); if (row && box.scrollHeight > box.clientHeight) { const y = row.offsetTop - box.offsetTop; if (y < box.scrollTop || y > box.scrollTop + box.clientHeight - 70) box.scrollTop = y - row.offsetHeight; }
   $("ctx").textContent = `${player(r, r.player).name} receives from ${player(r, r.passer).name}. ${fixture(r.match)}, ${r.clock}.`;
   $("key").textContent = `Seconds to bring his chest round. The mark is ${surname(r, r.rival)}'s arrival, ${sec(r.arrival)}.`;
   $("yaw").disabled = false; $("better").hidden = $("worse").hidden = !sides(r); read();
@@ -104,6 +104,7 @@ document.querySelector("[data-late='1'] span").textContent = RULE.close.receptio
 const STANCE = RULE.stance, HALF = STANCE.angle.indexOf(TYPICAL);
 $("claim").textContent = `The wrong side costs ${Math.round(STANCE.worse[HALF] / STANCE.better[HALF])} times the passes`;
 $("lead").textContent = `Had every receiver opened up ${TYPICAL}° with the opponent on him, ${STANCE.better[HALF]} of ${STANCE.options} passes would come too late on his better side and ${STANCE.worse[HALF]} on the other.`;
+$("proof").textContent = `And too late means not played: players used ${Math.round(100 * RULE.rule.late.share)}% of the passes that came too late, and ${Math.round(100 * RULE.rule.in_time.share)}% of the ones in time.`;
 
 /* ── the story's buttons: each one does something to a real play ── */
 const ANYWAY = RECEPTIONS.find((r) => tooLate(r, 0).some((p) => p.id === r.to));   // too late by the rule, and played
