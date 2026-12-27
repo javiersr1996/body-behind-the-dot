@@ -107,12 +107,14 @@ $("lead").textContent = `Had every receiver opened up ${TYPICAL}° with the oppo
 $("proof").textContent = `And too late means not played: players used ${Math.round(100 * RULE.rule.late.share)}% of the passes that came too late, and ${Math.round(100 * RULE.rule.in_time.share)}% of the ones in time.`;
 
 /* ── the story's buttons: each one does something to a real play ── */
+const CUED = "1925299-8_472";                                                       // team-mates one way, away from the opponent the other
 const ANYWAY = RECEPTIONS.find((r) => tooLate(r, 0).some((p) => p.id === r.to));   // too late by the rule, and played
 async function act(what) {
   const up = () => $("stage").scrollIntoView({ behavior: "smooth", block: innerWidth < 1000 ? "start" : "nearest" });
   if (what === "list") { setFilter({ late: true, team: "", player: "", third: "" }); $("side").scrollIntoView({ behavior: "smooth" }); return; }
   if (what === "csv") { setFilter({ late: true, team: "", player: "", third: "" }); $("csv").click(); return; }
   up();
+  if (what === "mates" || what === "away") { await show(CUED, false); setTimeout(() => pitch.turn(sides(open)[what === "mates" ? "better" : "worse"], true), 350); return; }
   if (what === "anyway") { await show(ANYWAY.id); return; }
   await show(FIRST, false);
   if (what === "race") pitch.play(); else setTimeout(() => pitch.turn(sides(open)[what], true), 350);

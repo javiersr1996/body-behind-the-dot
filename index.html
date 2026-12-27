@@ -148,6 +148,8 @@ figcaption{font-weight:650}
 .shares div{display:grid;gap:4px}
 .shares .bar{height:26px;background:#D5DFD9;border-radius:3px;overflow:hidden;display:block}
 .shares .bar i{display:block;height:100%;background:var(--c)}
+.coin .bar{position:relative}
+.coin .bar::after{content:"";position:absolute;left:50%;inset-block:0;border-left:2px solid var(--ink)}
 .shares b{font-weight:650;font-variant-numeric:tabular-nums}
 .use h2{grid-column:1/-1}
 .use h3{margin:0;font-size:1.25rem}
@@ -200,6 +202,10 @@ figcaption{font-weight:650}
 </div>
 <main>
   <section>
+    <div class="text"><h2>Open up to your <span style="white-space:nowrap">team-mates</span>, not away from the opponent</h2><p id="c1"></p><p id="c2"></p><p id="c3"></p><p id="c4"></p><div class="row"><button class="go" data-act="mates">Open him to his team-mates</button><button data-act="away">Turn him away from the opponent</button></div></div>
+    <figure><figcaption>How often each cue picks the side that leaves more passes. The line is a coin toss.</figcaption><div class="shares coin" id="cues"></div></figure>
+  </section>
+  <section>
     <div class="text"><h2>Which side matters more than how far</h2><p id="s1"></p><p id="s2"></p><div class="row"><button class="go" data-act="worse">Shut both passes on O'Shea</button><button data-act="better">Win both back</button></div></div>
     <figure class="chart"><figcaption>Passes the opponent would beat, by how far every receiver had opened up</figcaption><div id="stanceChart"></div><output id="stanceOut"></output></figure>
   </section>
@@ -217,7 +223,7 @@ figcaption{font-weight:650}
   </section>
   <section class="use">
     <h2>What I would do with it</h2>
-    <div class="text"><h3>If you coach</h3><p id="u1"></p><p>Take the player his own receptions, turn him on screen and let him see which pass comes back.</p><div class="row"><button class="go" data-act="better">Give O'Shea his passes back</button></div></div>
+    <div class="text"><h3>If you coach</h3><p id="u1"></p><p>A drill I would try: four team-mates around a receiver with an opponent on his back. Just before each pass, two of them swap sides. He looks, opens up to the side with more team-mates, and the repetition counts only if his first pass leaves from there.</p><p>Then take the player his own receptions, turn him on screen and let him see which pass comes back.</p><div class="row"><button class="go" data-act="better">Give O'Shea his passes back</button></div></div>
     <div class="text"><h3>If you analyse</h3><p id="u2"></p><p>The spreadsheet gives match, half and clock for each play, with the passes that were on and the ones that were not.</p><div class="row"><button class="go" data-act="csv">Download the 34 plays</button></div></div>
   </section>
   <section>

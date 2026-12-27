@@ -11,6 +11,7 @@ import pandas as pd
 from joblib import Parallel, delayed
 
 import reception as R
+import side as S
 import torso as T
 
 HERE = Path(__file__).parent
@@ -178,6 +179,36 @@ def sheet(mid: int) -> dict:
                                     "side": "home" if q.team_id == m.home_team_id else "away"} for q in p.itertuples()}}
 
 
+def cued(mid: int, model, curve) -> list[pd.DataFrame]:
+    """The receptions of a match with the side each cue picks: as the page tells it, then at other angles
+    and moments. The first also says how each one ended and which way he opened, by the model's guess."""
+    m, e = T.load_match(mid), T.load_events(mid)
+    d = S.receptions(m, curve)
+    chest = R.guessed(m, model).set_index("event_id").chest.reindex(d.event_id).to_numpy()
+    d["stood"] = np.where(np.isnan(chest), np.nan, np.where(T.wrap(chest - d.way) >= 0, 1, -1))
+    bad = (e.end_type == "possession_loss") | ((e.end_type == "pass") & (e.pass_outcome == "unsuccessful"))
+    d["lost"] = pd.Series(bad.to_numpy(), e.event_id).reindex(d.event_id).to_numpy(bool)
+    return [d, S.receptions(m, curve, 30), S.receptions(m, curve, 80), S.receptions(m, curve, before=2), S.receptions(m, curve, before=10)]
+
+
+def cue_check(got: list[list[pd.DataFrame]], rec: pd.DataFrame, rng) -> dict:
+    told, *others = (pd.concat(v, ignore_index=True) for v in zip(*got))
+    scores = {k: S.score(told, told[k], rng) for k in S.CUES}
+    for k in S.CUES:
+        scores[k]["elsewhere"] = [f(S.score(o, o[k], rng, 1)["right"] for o in others) for f in (min, max)]
+    # the two matches with body pose: the side the players took themselves
+    own = told.merge(rec[["mid", "event_id", "open_to_ball"]].dropna(), on=["mid", "event_id"])
+    own["players"] = np.where(own.open_to_ball <= 0, 1, -1)
+    # the others: team-mates one way, away from the opponent the other
+    torn = told[~told.mid.isin(T.POSE_MATCHES) & (told.mates != told.nearest) & told.stood.notna()]
+    ended = lambda o: {"n": len(o), "lost": int(o.lost.sum())}
+    return {"matches": len(got), "receptions": len(told), "passes": int(told.passes.sum()),
+            "best": int(told[["left", "right"]].min(axis=1).sum()), "worst": int(told[["left", "right"]].max(axis=1).sum()),
+            "cues": scores, "players": S.score(own, own.players, rng, 1)["right"], "mates_there": S.score(own, own.mates, rng, 1)["right"],
+            "away_is_backwards": round(float((told.nearest != told.goal).mean()), 3),
+            "torn": {"to_mates": ended(torn[torn.stood == torn.mates]), "away": ended(torn[torn.stood == torn.nearest])}}
+
+
 def main():
     rng = np.random.default_rng(SEED)
     matches = {mid: T.load_match(mid) for mid in T.POSE_MATCHES}
@@ -195,6 +226,8 @@ def main():
     results = {"matches": len(matches), "receiving": rule, "scores": torso_scores(data, models, matches, rng)}
     receptions = [r for mid, m in matches.items() for r in listed(m, rec[mid], curve)]
     rule["lost"] = lost(receptions, curve, rng)
+    rule["side"] = cue_check(Parallel(5)(delayed(cued)(mid, both, curve) for mid in [*T.POSE_MATCHES, *rest]),
+                             pd.concat(rec.values(), ignore_index=True), rng)
     page = {"matches": {mid: sheet(mid) for mid in matches}, "results": results, "receptions": receptions}
     (HERE / "data").mkdir(exist_ok=True)
     (HERE / "results.json").write_text(json.dumps(results, indent=1), encoding="utf-8", newline="\n")

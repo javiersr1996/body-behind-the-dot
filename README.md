@@ -15,6 +15,7 @@ Open `index.html`. It works from disk, no server needed.
 SkillCorner has opened body pose (29 joints, 25 fps) for two A-League matches: 1,394 receptions with a sound pose of the receiver.
 
 - **Which side matters more than how far.** With the opponent close, 34 of 593 passes were too late as the receivers stood. Square to the ball it would have been 66. Opened up 54°, like the median receiver: 17 on each man's better side, 172 on the other.
+- **Open up to your team-mates, not away from the opponent.** With everybody where they stood half a second before the ball came, the side where his team-mates are is the better one 72% of the time (69% to 74%), over 1,164 receptions of 20 matches where the side matters. Away from the nearest opponent: 47%, no better than a coin. It does not show in lost balls: 204 of 790 for those who opened up to their team-mates, 163 of 637 for the others.
 - **A turn has a price.** Nine passes in ten leave with the chest within 66° of the target. When the chosen pass sits further round, the chest needs a median of 0.24 s at 78° and 1.16 s with it behind him. Both matches give much the same curve.
 - **Too late means not played.** Judging each match with the curve of the other: when the opponent arrives before the chest is round, the option was played 3 of 52 times; otherwise, 882 of 2,754. Being behind him is not the reason: 120° or more from the chest but with time to turn, 58 of 212.
 - **It holds in 18 other matches**, without body pose and with the chest guessed by the model below: 48 of 297 against 1,541 of 5,130 with the opponent close. The gap is smaller because the guess gets about half of the "too late" calls right (22 of 42), so those matches test the rule and stay out of the list.
@@ -30,7 +31,7 @@ SkillCorner has opened body pose (29 joints, 25 fps) for two A-League matches: 1
 
 ## What it is for
 
-- **Coaching:** work on which side a player opens to before working on how much, with his own receptions on screen.
+- **Coaching:** work on which side a player opens to before working on how much. The cue: find your team-mates, not the way out from the opponent. The page has a drill to start from and shows a player his own receptions.
 - **Analysis:** before marking a pass as missed, check that the receiver had time to turn to it.
 
 ## Limits
