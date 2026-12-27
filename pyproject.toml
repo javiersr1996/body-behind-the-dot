@@ -1,0 +1,12 @@
+[project]
+name = "body-behind-the-dot"
+version = "0.1.0"
+description = "Which passes a receiver's body leaves open, in 3D, from tracking and body pose."
+requires-python = ">=3.13"
+dependencies = ["duckdb", "joblib", "numpy", "pandas", "scikit-learn", "scipy"]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
