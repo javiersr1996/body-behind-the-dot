@@ -4,7 +4,7 @@
 
 ![A reception in 3D: O'Shea has time to turn to one of the two passes that need it before the opponent arrives](docs/cover.jpg)
 
-Open `index.html`. It works from disk, no server needed.
+[Open the page](https://javiersr1996.github.io/body-behind-the-dot/), or `index.html` from disk: no server needed.
 
 - **The list:** filter by team, receiver, part of the pitch, or only the 34 receptions with a pass too late. Save it as a spreadsheet with match, period, clock and frame to cut the video.
 - **The reception:** turn the receiver and the passes he has time for change with him. Watch it from behind play, from above or through any player's eyes.
